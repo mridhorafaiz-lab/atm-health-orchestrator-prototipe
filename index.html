@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ATM Health Orchestrator — Prototipe Akademik v1.0</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;background:#d4d4d8}
+.topbar{position:sticky;top:0;z-index:10;background:#18181b;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px}
+.topbar strong{font-size:14px}
+.topbar nav{display:flex;flex-wrap:wrap;gap:6px}
+.topbar nav a{color:#fff;text-decoration:none;border:1px solid #71717a;border-radius:4px;padding:6px 10px}
+.topbar nav a[aria-current="page"]{background:#fff;color:#18181b}
+.screen{padding:24px 16px;overflow-x:auto}
+.frame{margin:0 auto;width:max-content;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+#s-Main a{color:#1d4ed8}
+#s-Main a:hover{color:#1e3a8a}
+#s-Main .bx{border:2px solid #a1a1aa;border-radius:6px;background:#fff}
+#s-Main .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:14px;font-weight:600;text-decoration:none}
+#s-Main .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-Main .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:2px solid currentColor}
+#s-Main th,#s-Main td{text-align:left;padding:12px 10px;border-bottom:1px solid #d4d4d8;font-size:14px;vertical-align:middle}
+#s-Main th{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L2-Detail-Alert a{color:#1d4ed8}
+#s-L2-Detail-Alert a:hover{color:#1e3a8a}
+#s-L2-Detail-Alert .bx{border:2px solid #a1a1aa;border-radius:6px;background:#fff}
+#s-L2-Detail-Alert .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:14px;font-weight:600;text-decoration:none}
+#s-L2-Detail-Alert .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L2-Detail-Alert .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:2px solid currentColor}
+#s-L2-Detail-Alert .k{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L2-Detail-Alert .v{font-size:15px;margin-top:2px}
+#s-L3-Peringatan a{color:#1d4ed8}
+#s-L3-Peringatan a:hover{color:#1e3a8a}
+#s-L3-Peringatan .bx{border:2px solid #a1a1aa;border-radius:6px;background:#fff}
+#s-L3-Peringatan .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:14px;font-weight:600;text-decoration:none}
+#s-L3-Peringatan .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L3-Peringatan .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:2px solid currentColor}
+#s-L3-Peringatan .k{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L4-Copilot a{color:#1d4ed8}
+#s-L4-Copilot a:hover{color:#1e3a8a}
+#s-L4-Copilot .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:13px;font-weight:600;text-decoration:none}
+#s-L4-Copilot .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L4-Copilot .ai{border:2px solid #a1a1aa;border-radius:8px;background:#fff;padding:12px;font-size:13px;line-height:1.5}
+#s-L4-Copilot .me{align-self:flex-end;max-width:80%;background:#e4e4e7;border-radius:8px;padding:10px 12px;font-size:13px}
+#s-L4-Copilot .src{margin-top:8px;padding-top:8px;border-top:1px dashed #a1a1aa;font-size:12px;color:#52525b}
+#s-L5-Work-Order a{color:#1d4ed8}
+#s-L5-Work-Order a:hover{color:#1e3a8a}
+#s-L5-Work-Order .bx{border:2px solid #a1a1aa;border-radius:6px;background:#fff}
+#s-L5-Work-Order .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:14px;font-weight:600;text-decoration:none}
+#s-L5-Work-Order .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L5-Work-Order .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:2px solid currentColor}
+#s-L5-Work-Order th,#s-L5-Work-Order td{text-align:left;padding:9px 10px;border-bottom:1px solid #d4d4d8;font-size:14px;vertical-align:top}
+#s-L5-Work-Order th{width:200px;font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+#s-L6-Catat-Hasil a{color:#1d4ed8}
+#s-L6-Catat-Hasil a:hover{color:#1e3a8a}
+#s-L6-Catat-Hasil .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:13px;font-weight:600;text-decoration:none}
+#s-L6-Catat-Hasil .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L6-Catat-Hasil .q{font-size:13px;font-weight:700;margin-bottom:6px}
+#s-L6-Catat-Hasil .opt{display:flex;align-items:center;gap:8px;min-height:36px;font-size:13px}
+#s-L6-Catat-Hasil fieldset{border:2px solid #a1a1aa;border-radius:8px;background:#fff;padding:10px 12px;margin:0}
+#s-L7-Mode-Cadangan a{color:#1d4ed8}
+#s-L7-Mode-Cadangan a:hover{color:#1e3a8a}
+#s-L7-Mode-Cadangan .bx{border:2px solid #a1a1aa;border-radius:6px;background:#fff}
+#s-L7-Mode-Cadangan .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:14px;font-weight:600;text-decoration:none}
+#s-L7-Mode-Cadangan .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L7-Mode-Cadangan .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:2px solid currentColor}
+#s-L7-Mode-Cadangan th,#s-L7-Mode-Cadangan td{text-align:left;padding:12px 10px;border-bottom:1px solid #d4d4d8;font-size:14px}
+#s-L7-Mode-Cadangan th{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="topbar"><strong>ATM Health Orchestrator · Prototipe akademik v1.0</strong><span>Data dan kode contoh, bukan sistem atau data bank mana pun · Kelompok 4 S1 Bisnis Digital 2023B UNESA</span><nav aria-label="Layar prototipe"><a href="#Main">L1 Dashboard</a><a href="#L2-Detail-Alert">L2 Detail alert</a><a href="#L3-Peringatan">L3 Peringatan</a><a href="#L4-Copilot">L4 Copilot</a><a href="#L5-Work-Order">L5 Work order</a><a href="#L6-Catat-Hasil">L6 Catat hasil</a><a href="#L7-Mode-Cadangan">L7 Mode cadangan</a></nav></div>
+<section id="s-Main" data-screen="Main" class="screen" hidden><div class="frame">
+<div style="width:1280px;min-height:860px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:2px solid #a1a1aa">
+<div style="display:flex;align-items:center;gap:16px"><div style="width:36px;height:36px;border:2px dashed #71717a;border-radius:6px"></div><strong style="font-size:18px">ATM Health Orchestrator</strong><span style="color:#52525b;font-size:14px">Dashboard Supervisor · Wilayah pilot [NAMA WILAYAH]</span></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="display:flex;gap:8px"><span class="tag" style="color:#52525b">DATA CONTOH</span><span class="tag" style="color:#52525b">v1.0</span></span><span style="font-size:14px">Supervisor: [Nama]</span></div>
+</header>
+<main style="padding:24px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div class="bx" style="padding:16px"><div style="font-size:13px;color:#52525b">ATM dipantau</div><div style="font-size:28px;font-weight:700">[120]</div></div>
+<div class="bx" style="padding:16px;border-color:#b91c1c"><div style="font-size:13px;color:#52525b">Alert aktif</div><div style="font-size:28px;font-weight:700;color:#b91c1c">3</div></div>
+<div class="bx" style="padding:16px"><div style="font-size:13px;color:#52525b">Work order menunggu persetujuan</div><div style="font-size:28px;font-weight:700">1</div></div>
+<div class="bx" style="padding:16px"><div style="font-size:13px;color:#52525b">Status sistem AI</div><div style="font-size:18px;font-weight:700;margin-top:6px">● Aktif</div></div>
+</div>
+<section class="bx" style="padding:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0;font-size:18px">Alert aktif (urut berdasarkan urgensi)</h2><span style="font-size:13px;color:#52525b">Diperbarui 10.15 WIB</span></div>
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th>Urgensi</th><th>ID ATM</th><th>Lokasi</th><th>Kode error</th><th>Dugaan komponen</th><th>Risiko</th><th>Aksi</th></tr></thead>
+<tbody>
+<tr><td><span class="tag" style="color:#b91c1c">▲ KRITIS</span></td><td>ATM-SBY-0142</td><td>KCP [Lokasi A]</td><td><strong>DSP-21</strong><div style="font-size:12px;color:#52525b">Uang tersangkut di jalur pengeluaran</div></td><td>Modul dispenser (pick module)</td><td>87% · keyakinan tinggi</td><td><a class="btn btnp" href="#L2-Detail-Alert">Lihat detail</a></td></tr>
+<tr><td><span class="tag" style="color:#c2410c">◆ PERLU VERIFIKASI</span></td><td>ATM-SBY-0217</td><td>Mal [Lokasi B]</td><td><strong>CRD-05</strong><div style="font-size:12px;color:#52525b">Kartu gagal dibaca berulang</div></td><td>Card reader</td><td>58% · data sensor tidak lengkap</td><td><a class="btn" href="#L3-Peringatan">Periksa</a></td></tr>
+<tr><td><span class="tag" style="color:#a16207">● SEDANG</span></td><td>ATM-SBY-0088</td><td>SPBU [Lokasi C]</td><td><strong>PRN-02</strong><div style="font-size:12px;color:#52525b">Kertas struk hampir habis</div></td><td>Printer struk</td><td>64% · keyakinan tinggi</td><td><a class="btn" href="#L2-Detail-Alert">Lihat detail</a></td></tr>
+</tbody>
+</table>
+</section>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div class="bx" style="padding:16px"><h3 style="margin:0 0 8px;font-size:15px">Keterangan urgensi</h3><div style="font-size:13px;line-height:1.7"><span class="tag" style="color:#b91c1c">▲ KRITIS</span> risiko ≥ ambang 60% dan ATM bisa berhenti melayani, tangani hari ini · <span class="tag" style="color:#c2410c">◆ PERLU VERIFIKASI</span> prediksi tidak pasti, cek manusia dulu · <span class="tag" style="color:#a16207">● SEDANG</span> risiko ≥ ambang, dampak kecil, jadwalkan</div></div>
+<div class="bx" style="padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="font-size:13px;color:#52525b">Simulasi skenario 3: sistem AI tidak tersedia</div><a class="btn" href="#L7-Mode-Cadangan">Buka mode cadangan</a></div>
+</div>
+<p style="margin:0;font-size:12px;color:#52525b">Kode error dan data pada layar ini adalah contoh rancangan kelompok, bukan kode resmi vendor ATM atau data BCA.</p>
+</main>
+</div>
+</div></section>
+<section id="s-L2-Detail-Alert" data-screen="L2-Detail-Alert" class="screen" hidden><div class="frame">
+<div style="width:1280px;min-height:860px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:2px solid #a1a1aa">
+<div style="display:flex;align-items:center;gap:16px"><a href="#Main" style="font-size:14px">← Kembali ke dashboard</a><strong style="font-size:18px">Detail alert · ATM-SBY-0142</strong></div>
+<span style="display:flex;gap:8px"><span class="tag" style="color:#52525b">DATA CONTOH</span><span class="tag" style="color:#52525b">v1.0</span></span>
+</header>
+<div role="status" class="toast" style="display:none;margin:16px 32px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+<main style="padding:24px 32px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<section class="bx" style="padding:20px;border-color:#b91c1c">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span class="tag" style="color:#b91c1c">▲ KRITIS</span><h2 style="margin:0;font-size:20px">Dispenser berisiko gagal mengeluarkan uang</h2></div>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.5">Model memprediksi gangguan pada <strong>modul dispenser</strong> dalam 24 jam ke depan. Kode error DSP-21 muncul 6 kali dalam 3 hari terakhir.</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div><div class="k">Kode error</div><div class="v"><strong>DSP-21</strong> · uang tersangkut di jalur pengeluaran</div></div>
+<div><div class="k">Dugaan komponen</div><div class="v">Pick module (dispenser)</div></div>
+<div><div class="k">Risiko gangguan</div><div class="v">87% (ambang: 60%)</div></div>
+<div><div class="k">Keyakinan model</div><div class="v">Tinggi · data sensor lengkap</div></div>
+<div><div class="k">Pertama terdeteksi</div><div class="v">30 Nov, 09.52 WIB</div></div>
+<div><div class="k">Status ATM saat ini</div><div class="v">Masih beroperasi</div></div>
+</div>
+</section>
+<section class="bx" style="padding:20px">
+<h3 style="margin:0 0 12px;font-size:16px">Mengapa model memprediksi ini</h3>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:200px">Frekuensi DSP-21 (3 hari)</span><div style="flex:1;height:14px;border:2px solid #71717a;border-radius:3px"><div style="width:80%;height:100%;background:#71717a"></div></div><span>6 kali</span></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:200px">Arus motor dispenser</span><div style="flex:1;height:14px;border:2px solid #71717a;border-radius:3px"><div style="width:60%;height:100%;background:#71717a"></div></div><span>di atas normal</span></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:200px">Usia sejak servis terakhir</span><div style="flex:1;height:14px;border:2px solid #71717a;border-radius:3px"><div style="width:45%;height:100%;background:#71717a"></div></div><span>142 hari</span></div>
+</div>
+</section>
+<section class="bx" style="padding:20px">
+<h3 style="margin:0 0 8px;font-size:16px">Riwayat penanganan (90 hari)</h3>
+<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7"><li>12 Okt · Card reader diganti · selesai 1 kunjungan</li><li>28 Agu · Pembersihan jalur dispenser · selesai 2 kunjungan (suku cadang tidak dibawa)</li></ul>
+</section>
+</div>
+<aside style="display:flex;flex-direction:column;gap:20px">
+<section class="bx" style="padding:20px">
+<div class="k">Lokasi</div><div class="v" style="margin-bottom:12px">KCP [Lokasi A], Surabaya</div>
+<div style="height:150px;border:2px dashed #a1a1aa;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#52525b;font-size:13px">[Peta lokasi]</div>
+<div style="margin-top:12px;font-size:14px">Tipe mesin: [TIPE MESIN] · Teknisi terdekat: 2</div>
+</section>
+<section class="bx" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<h3 style="margin:0;font-size:16px">Tindakan supervisor</h3>
+<a class="btn btnp" href="#L5-Work-Order">Buat draf work order</a>
+<a class="btn" href="#L3-Peringatan">Minta verifikasi jarak jauh</a>
+<button class="btn" type="button" data-msg="Alert ditutup tanpa tindakan. Alasan wajib diisi dan tercatat di jejak audit sebagai penolakan terhadap rekomendasi AI.">Abaikan (wajib isi alasan)</button>
+<p style="margin:0;font-size:12px;color:#52525b">AI hanya memberi usulan. Keputusan tindakan ada pada supervisor.</p>
+</section>
+</aside>
+</main>
+</div>
+</div></section>
+<section id="s-L3-Peringatan" data-screen="L3-Peringatan" class="screen" hidden><div class="frame">
+<div style="width:1280px;min-height:860px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:2px solid #a1a1aa">
+<div style="display:flex;align-items:center;gap:16px"><a href="#Main" style="font-size:14px">← Kembali ke dashboard</a><strong style="font-size:18px">Peringatan · ATM-SBY-0217</strong></div>
+<span style="display:flex;gap:8px"><span class="tag" style="color:#52525b">DATA CONTOH</span><span class="tag" style="color:#52525b">v1.0</span></span>
+</header>
+<div role="status" class="toast" style="display:none;margin:16px 32px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+<main style="padding:24px 32px;display:flex;flex-direction:column;gap:20px">
+<section class="bx" style="padding:24px;border-color:#c2410c;border-width:3px">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span class="tag" style="color:#c2410c">◆ PERLU VERIFIKASI</span><h2 style="margin:0;font-size:22px">Prediksi belum pasti — periksa sebelum mengirim teknisi</h2></div>
+<p style="margin:0;font-size:16px;line-height:1.5;max-width:900px">Risiko gangguan card reader <strong>58%</strong>, dekat ambang <strong>60%</strong>. Dua dari lima sensor tidak mengirim data selama 3 jam terakhir, sehingga keyakinan model <strong>rendah</strong>.</p>
+</section>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<section class="bx" style="padding:20px">
+<div class="k">Penyebab ketidakpastian</div>
+<ul style="margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.7"><li>Sensor suhu dan getaran: tidak ada data sejak 07.10</li><li>Kode CRD-05 muncul 3 kali (biasanya 0–1)</li><li>Tidak ada riwayat gangguan card reader 90 hari</li></ul>
+</section>
+<section class="bx" style="padding:20px">
+<div class="k">Posisi terhadap ambang</div>
+<div style="position:relative;height:28px;margin:20px 0 8px;border:2px solid #71717a;border-radius:4px">
+<div style="width:58%;height:100%;background:#a1a1aa"></div>
+<div style="position:absolute;left:60%;top:-10px;bottom:-10px;border-left:3px dashed #18181b"></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:13px"><span>0%</span><span><strong>58%</strong> risiko · garis = ambang 60%</span><span>100%</span></div>
+</section>
+<section class="bx" style="padding:20px">
+<div class="k">Apa artinya</div>
+<p style="margin:8px 0 0;font-size:14px;line-height:1.6">Sistem <strong>tidak</strong> membuat work order otomatis. Supervisor memutuskan setelah verifikasi. Hasil verifikasi dicatat untuk melatih ulang model.</p>
+</section>
+</div>
+<section class="bx" style="padding:20px">
+<h3 style="margin:0 0 12px;font-size:16px">Pilih tindakan</h3>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div style="display:flex;flex-direction:column;gap:8px"><button class="btn btnp" type="button" data-msg="Hasil verifikasi (SOP-VER-01): log card reader normal, sensor offline karena gangguan jaringan lokasi. Lanjutkan dengan “Tandai false positive”.">Verifikasi jarak jauh</button><span style="font-size:13px;color:#52525b">Cek log mesin dan status sensor dari pusat monitoring. Disarankan.</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><a class="btn" href="#L5-Work-Order">Tetap kirim teknisi</a><span style="font-size:13px;color:#52525b">Buat draf work order. Alasan wajib diisi.</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><button class="btn" type="button" data-msg="Alert ditutup sebagai false positive. Alasan dan hasil verifikasi disimpan sebagai data latih ulang model.">Tandai false positive</button><span style="font-size:13px;color:#52525b">ATM normal setelah dicek. Alert ditutup dan dicatat.</span></div>
+</div>
+<label style="display:block;margin-top:16px;font-size:13px;font-weight:600" for="alasan">Catatan / alasan keputusan</label>
+<textarea id="alasan" style="width:100%;box-sizing:border-box;height:64px;margin-top:6px;border:2px solid #a1a1aa;border-radius:6px;padding:8px;font:inherit" placeholder="Contoh: verifikasi log menunjukkan card reader normal, sensor offline karena gangguan jaringan"></textarea>
+</section>
+</main>
+</div>
+</div></section>
+<section id="s-L4-Copilot" data-screen="L4-Copilot" class="screen" hidden><div class="frame">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="padding:14px 16px;background:#fff;border-bottom:2px solid #a1a1aa">
+<div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:16px">Copilot Teknisi</strong><span style="display:flex;gap:6px"><span style="font-size:11px;font-weight:700;color:#52525b;border:2px solid #52525b;border-radius:4px;padding:1px 6px">DATA CONTOH</span><span style="font-size:11px;font-weight:700;color:#52525b;border:2px solid #52525b;border-radius:4px;padding:1px 6px">v1.0</span></span></div>
+<div style="font-size:12px;color:#52525b;margin-top:4px">WO-2611-0031 · ATM-SBY-0142 · KCP [Lokasi A]</div>
+</header>
+<div role="status" class="toast" style="display:none;margin:10px 16px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+<div style="flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+<div class="ai"><strong>Ringkasan sebelum berangkat</strong>
+<div style="margin-top:6px"><strong>Dugaan penyebab:</strong> roller pick module aus sehingga uang tersangkut (DSP-21).</div>
+<div style="margin-top:6px"><strong>Bawa suku cadang:</strong></div>
+<ul style="margin:4px 0 0;padding-left:18px"><li>Roller pick module × 2</li><li>Sensor jalur uang × 1 (cadangan)</li></ul>
+<div style="margin-top:6px"><strong>Langkah pemeriksaan:</strong></div>
+<ol style="margin:4px 0 0;padding-left:18px"><li>Pastikan ATM mode servis dan prosedur pengamanan kas dijalankan</li><li>Buka modul dispenser, periksa jalur uang</li><li>Cek keausan roller, ganti bila aus</li><li>Uji tarik tunai, cek log DSP-21 hilang</li></ol>
+<div class="src">Sumber: SOP-DSP-03 (contoh) langkah 1–4 · SOP-UMUM-01</div>
+</div>
+<div class="me">Kalau roller sudah diganti tapi DSP-21 masih muncul?</div>
+<div class="ai">Periksa sensor jalur uang dan bersihkan dari debu. Jika masih muncul setelah 2 kali uji, eskalasi ke teknisi senior.
+<div class="src">Sumber: SOP-DSP-03 (contoh) langkah 5–6 · SOP-ESK-01</div>
+</div>
+<div class="me">Ada bunyi klik keras dari motor shutter, apa penyebabnya?</div>
+<div class="ai" style="border-style:dashed"><strong>Tidak ditemukan di SOP dan manual.</strong> Saya tidak menebak. Hentikan pemeriksaan bagian ini dan eskalasi ke teknisi senior.
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" type="button" style="flex:1" data-msg="Eskalasi terkirim ke supervisor beserta catatan. Status WO menjadi Eskalasi (SOP-ESK-01).">Eskalasi</button></div>
+</div>
+</div>
+<div style="padding:12px 16px;background:#fff;border-top:2px solid #a1a1aa;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px"><label for="tanya" style="position:absolute;left:-9999px">Tanya Copilot</label><input id="tanya" placeholder="Tanya Copilot…" style="flex:1;min-height:44px;border:2px solid #a1a1aa;border-radius:6px;padding:0 10px;font:inherit;font-size:13px"><button class="btn" type="button" aria-label="Kirim pertanyaan" data-msg="Pertanyaan terkirim. Copilot hanya menjawab dari SOP dan mencantumkan sumbernya.">Kirim</button></div>
+<div style="display:flex;gap:8px"><button class="btn" type="button" style="flex:1" data-msg="Rekomendasi ditolak. Alasan wajib diisi dan dihitung sebagai override teknisi.">Tolak rekomendasi</button><a class="btn btnp" href="#L6-Catat-Hasil" style="flex:1">Catat hasil</a></div>
+</div>
+</div>
+</div></section>
+<section id="s-L5-Work-Order" data-screen="L5-Work-Order" class="screen" hidden><div class="frame">
+<div style="width:1280px;min-height:860px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:2px solid #a1a1aa">
+<div style="display:flex;align-items:center;gap:16px"><a href="#L2-Detail-Alert" style="font-size:14px">← Kembali ke detail alert</a><strong style="font-size:18px">Draf work order WO-2611-0031</strong><span class="tag" style="color:#c2410c">MENUNGGU PERSETUJUAN</span></div>
+<span style="display:flex;gap:8px"><span class="tag" style="color:#52525b">DATA CONTOH</span><span class="tag" style="color:#52525b">v1.0</span></span>
+</header>
+<div role="status" class="toast" style="display:none;margin:16px 32px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+<main style="padding:24px 32px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px">
+<section class="bx" style="padding:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0;font-size:17px">Isi work order (disusun AI, dapat diubah)</h2><button class="btn" type="button" data-msg="Mode ubah: supervisor dapat mengganti prioritas, teknisi, suku cadang, dan target waktu. Perubahan tercatat di jejak audit.">Ubah</button></div>
+<table style="width:100%;border-collapse:collapse"><tbody>
+<tr><th>ID ATM / lokasi</th><td>ATM-SBY-0142 · KCP [Lokasi A], Surabaya</td></tr>
+<tr><th>Kode error</th><td>DSP-21 · uang tersangkut di jalur pengeluaran</td></tr>
+<tr><th>Dugaan komponen</th><td>Pick module (dispenser) · risiko 87%</td></tr>
+<tr><th>Prioritas</th><td><span class="tag" style="color:#b91c1c">▲ KRITIS</span></td></tr>
+<tr><th>Suku cadang dibawa</th><td>Roller pick module × 2 · Sensor jalur uang × 1<div style="font-size:12px;color:#52525b">Stok gudang Surabaya: tersedia</div></td></tr>
+<tr><th>Panduan</th><td>SOP-DSP-03 (contoh), tersedia offline di Copilot</td></tr>
+<tr><th>Teknisi</th><td>[Nama teknisi] · jarak 4,2 km</td></tr>
+<tr><th>Target selesai</th><td>30 Nov, 14.00 WIB</td></tr>
+</tbody></table>
+</section>
+<div style="display:flex;flex-direction:column;gap:20px">
+<section class="bx" style="padding:20px">
+<h3 style="margin:0 0 10px;font-size:16px">Rute usulan teknisi hari ini</h3>
+<ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.8"><li><strong>ATM-SBY-0142</strong> · KCP [Lokasi A] · kritis</li><li>ATM-SBY-0088 · SPBU [Lokasi C] · sedang</li></ol>
+<div style="margin-top:10px;height:90px;border:2px dashed #a1a1aa;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#52525b;font-size:13px">[Peta rute]</div>
+</section>
+<section class="bx" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<h3 style="margin:0;font-size:16px">Keputusan supervisor</h3>
+<label for="cat" style="font-size:13px;font-weight:600">Alasan (wajib untuk revisi atau tolak)</label>
+<textarea id="cat" style="height:56px;border:2px solid #a1a1aa;border-radius:6px;padding:8px;font:inherit"></textarea>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a class="btn btnp" href="#L4-Copilot">Setujui</a><button class="btn" type="button" data-msg="Status WO menjadi Perlu revisi. Copilot menyusun ulang draf sesuai alasan supervisor.">Minta revisi</button><button class="btn" type="button" data-msg="Status WO menjadi Ditolak. Tidak ada kunjungan; alasan tercatat di jejak audit.">Tolak</button></div>
+<div style="font-size:12px;color:#52525b;line-height:1.6;border-top:1px dashed #a1a1aa;padding-top:8px"><strong>Jejak audit:</strong> 09.52 alert dibuat oleh model · 10.03 draf WO disusun Copilot · menunggu keputusan [Nama supervisor]</div>
+</section>
+</div>
+</main>
+</div>
+</div></section>
+<section id="s-L6-Catat-Hasil" data-screen="L6-Catat-Hasil" class="screen" hidden><div class="frame">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="padding:14px 16px;background:#fff;border-bottom:2px solid #a1a1aa">
+<div style="display:flex;justify-content:space-between;align-items:center"><a href="#L4-Copilot" style="font-size:13px">← Copilot</a><span style="display:flex;gap:6px"><span style="font-size:11px;font-weight:700;color:#52525b;border:2px solid #52525b;border-radius:4px;padding:1px 6px">DATA CONTOH</span><span style="font-size:11px;font-weight:700;color:#52525b;border:2px solid #52525b;border-radius:4px;padding:1px 6px">v1.0</span></span></div>
+<strong style="display:block;font-size:16px;margin-top:6px">Catat hasil · WO-2611-0031</strong>
+</header>
+<div role="status" class="toast" style="display:none;margin:10px 16px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+<form style="flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px">
+<fieldset><legend class="q">Prediksi AI sesuai kenyataan?</legend>
+<label class="opt"><input type="radio" name="p" checked> Ya, pick module memang rusak</label>
+<label class="opt"><input type="radio" name="p"> Sebagian, komponen lain ikut rusak</label>
+<label class="opt"><input type="radio" name="p"> Tidak, ATM normal (false positive)</label>
+</fieldset>
+<fieldset><legend class="q">Komponen yang benar-benar rusak</legend>
+<label class="opt"><input type="checkbox" checked> Pick module (dispenser)</label>
+<label class="opt"><input type="checkbox"> Sensor jalur uang</label>
+<label class="opt"><input type="checkbox"> Lainnya: ______</label>
+</fieldset>
+<fieldset><legend class="q">Suku cadang terpakai</legend>
+<label class="opt"><input type="checkbox" checked> Roller pick module × 2</label>
+<label class="opt"><input type="checkbox"> Sensor jalur uang × 1</label>
+<div style="font-size:12px;color:#52525b">Suku cadang yang dibawa lengkap? <strong>Ya</strong> / Tidak</div>
+</fieldset>
+<fieldset><legend class="q">Status</legend>
+<label class="opt"><input type="radio" name="s" checked> Selesai dalam 1 kunjungan</label>
+<label class="opt"><input type="radio" name="s"> Eskalasi ke teknisi senior</label>
+<label class="opt"><input type="radio" name="s"> Jadwal ulang (alasan wajib)</label>
+</fieldset>
+<div style="display:flex;gap:8px"><button class="btn" type="button" style="flex:1" data-msg="Kamera terbuka untuk foto sebelum dan sesudah perbaikan.">+ Foto</button><button class="btn" type="button" style="flex:1" data-msg="Perekaman catatan suara dimulai.">Catatan suara</button></div>
+</form>
+<div style="padding:12px 16px;background:#fff;border-top:2px solid #a1a1aa"><a class="btn btnp" href="#Main" style="width:100%;box-sizing:border-box">Kirim hasil</a><div style="font-size:11px;color:#52525b;margin-top:6px;text-align:center">Data dipakai untuk evaluasi sistem, bukan penilaian kinerja individu</div></div>
+</div>
+</div></section>
+<section id="s-L7-Mode-Cadangan" data-screen="L7-Mode-Cadangan" class="screen" hidden><div class="frame">
+<div style="width:1280px;min-height:860px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:2px solid #a1a1aa">
+<div style="display:flex;align-items:center;gap:16px"><a href="#Main" style="font-size:14px">← Dashboard</a><strong style="font-size:18px">ATM Health Orchestrator</strong></div>
+<span style="display:flex;gap:8px"><span class="tag" style="color:#52525b">DATA CONTOH</span><span class="tag" style="color:#52525b">v1.0</span></span>
+</header>
+<div style="padding:16px 32px;background:#27272a;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px">
+<div><strong style="font-size:17px">■ Sistem AI tidak tersedia sejak 10.42 WIB</strong><div style="font-size:14px;margin-top:4px">Prediksi, Copilot, dan rute usulan dinonaktifkan. Gunakan prosedur manual yang berlaku.</div></div>
+<a class="btn" href="#Main" style="flex:none">Cek ulang status</a>
+</div>
+<div role="status" class="toast" style="display:none;margin:16px 32px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+<main style="padding:24px 32px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px">
+<section class="bx" style="padding:20px">
+<h2 style="margin:0 0 4px;font-size:17px">Alert reaktif dari sistem monitoring (tetap berjalan)</h2>
+<p style="margin:0 0 8px;font-size:13px;color:#52525b">Hanya kode error yang sudah muncul. Tidak ada dugaan komponen atau probabilitas risiko.</p>
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th>Waktu</th><th>ID ATM</th><th>Kode error</th><th>Aksi</th></tr></thead>
+<tbody>
+<tr><td>10.51</td><td>ATM-SBY-0142</td><td>DSP-21 · uang tersangkut</td><td><button class="btn" type="button" data-msg="Formulir work order manual di sistem eksisting terbuka (SOP-MAN-01 langkah 3).">Buat WO manual</button></td></tr>
+<tr><td>10.47</td><td>ATM-SBY-0301</td><td>NET-10 · koneksi host terputus</td><td><button class="btn" type="button" data-msg="Formulir work order manual di sistem eksisting terbuka (SOP-MAN-01 langkah 3).">Buat WO manual</button></td></tr>
+</tbody>
+</table>
+</section>
+<div style="display:flex;flex-direction:column;gap:20px">
+<section class="bx" style="padding:20px">
+<h3 style="margin:0 0 10px;font-size:16px">Langkah prosedur manual</h3>
+<ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.8"><li>Pilah alert: kerusakan perangkat atau lainnya</li><li>Buat work order manual di sistem eksisting</li><li>Teknisi memakai SOP tersimpan offline</li><li>Catat hasil di formulir; disinkronkan saat sistem pulih</li></ol>
+</section>
+<section class="bx" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<h3 style="margin:0;font-size:16px">Dokumen offline</h3>
+<button class="btn" type="button" data-msg="Salinan SOP tersimpan offline terbuka.">Buka SOP penanganan (offline)</button>
+<button class="btn" type="button" data-msg="Daftar kode error (contoh) terbuka.">Daftar kode error (contoh)</button>
+<p style="margin:0;font-size:12px;color:#52525b">Kejadian gangguan sistem dicatat di jejak audit.</p>
+</section>
+</div>
+</main>
+</div>
+</div></section>
+<script>
+(function(){
+  var screens=document.querySelectorAll('.screen');
+  function show(){
+    var id=(location.hash||'#Main').slice(1), found=false;
+    screens.forEach(function(s){var on=s.dataset.screen===id;s.hidden=!on;if(on)found=true;});
+    if(!found){screens[0].hidden=false;id='Main';}
+    document.querySelectorAll('.topbar nav a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    document.querySelectorAll('.toast').forEach(function(t){t.style.display='none';});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-msg]');
+    if(b){var t=b.closest('.screen').querySelector('.toast');t.querySelector('.tmsg').textContent=b.dataset.msg;t.style.display='flex';t.scrollIntoView({block:'nearest'});return;}
+    var c=e.target.closest('[data-close]');
+    if(c){c.closest('.toast').style.display='none';}
+  });
+  show();
+})();
+</script>
+</body>
+</html>
