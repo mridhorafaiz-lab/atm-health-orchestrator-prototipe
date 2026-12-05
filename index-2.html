@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ATM Health Orchestrator — Prototipe Akademik v1.1</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;background:#d4d4d8}
+.topbar{position:sticky;top:0;z-index:10;background:#18181b;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px}
+.topbar strong{font-size:14px}
+.topbar nav{display:flex;flex-wrap:wrap;gap:6px}
+.topbar nav a{color:#fff;text-decoration:none;border:1px solid #71717a;border-radius:4px;padding:6px 10px}
+.topbar nav a[aria-current="page"]{background:#fff;color:#18181b}
+.screen{padding:24px 16px;overflow-x:auto}
+.frame{margin:0 auto;width:max-content;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+#s-Main a{color:#1d4ed8}
+#s-Main a:hover{color:#1e3a8a}
+#s-Main .bx{border:2px solid #a1a1aa;border-radius:6px;background:#fff}
+#s-Main .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:14px;font-weight:600;text-decoration:none}
+#s-Main .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-Main .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:2px solid currentColor}
+#s-Main .k{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-Main .v{font-size:14px;margin-top:2px}
+#s-Main .hyp{border:2px dashed #71717a;border-radius:6px;padding:12px;background:#fafafa}
+#s-Main th,#s-Main td{text-align:left;padding:10px 10px;border-bottom:1px solid #d4d4d8;font-size:14px;vertical-align:top}
+#s-Main th{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L2-Detail-Kasus a{color:#1d4ed8}
+#s-L2-Detail-Kasus a:hover{color:#1e3a8a}
+#s-L2-Detail-Kasus .bx{border:2px solid #a1a1aa;border-radius:6px;background:#fff}
+#s-L2-Detail-Kasus .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:14px;font-weight:600;text-decoration:none}
+#s-L2-Detail-Kasus .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L2-Detail-Kasus .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:2px solid currentColor}
+#s-L2-Detail-Kasus .k{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L2-Detail-Kasus .v{font-size:14px;margin-top:2px}
+#s-L2-Detail-Kasus .hyp{border:2px dashed #71717a;border-radius:6px;padding:12px;background:#fafafa}
+#s-L2-Detail-Kasus th,#s-L2-Detail-Kasus td{text-align:left;padding:10px 10px;border-bottom:1px solid #d4d4d8;font-size:14px;vertical-align:top}
+#s-L2-Detail-Kasus th{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L3-Konteks-Tidak-Lengkap a{color:#1d4ed8}
+#s-L3-Konteks-Tidak-Lengkap a:hover{color:#1e3a8a}
+#s-L3-Konteks-Tidak-Lengkap .bx{border:2px solid #a1a1aa;border-radius:6px;background:#fff}
+#s-L3-Konteks-Tidak-Lengkap .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:14px;font-weight:600;text-decoration:none}
+#s-L3-Konteks-Tidak-Lengkap .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L3-Konteks-Tidak-Lengkap .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:2px solid currentColor}
+#s-L3-Konteks-Tidak-Lengkap .k{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L3-Konteks-Tidak-Lengkap .v{font-size:14px;margin-top:2px}
+#s-L3-Konteks-Tidak-Lengkap .hyp{border:2px dashed #71717a;border-radius:6px;padding:12px;background:#fafafa}
+#s-L3-Konteks-Tidak-Lengkap th,#s-L3-Konteks-Tidak-Lengkap td{text-align:left;padding:10px 10px;border-bottom:1px solid #d4d4d8;font-size:14px;vertical-align:top}
+#s-L3-Konteks-Tidak-Lengkap th{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L4-Dokumen-SOP a{color:#1d4ed8}
+#s-L4-Dokumen-SOP a:hover{color:#1e3a8a}
+#s-L4-Dokumen-SOP .bx{border:2px solid #a1a1aa;border-radius:6px;background:#fff}
+#s-L4-Dokumen-SOP .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:14px;font-weight:600;text-decoration:none}
+#s-L4-Dokumen-SOP .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L4-Dokumen-SOP .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:2px solid currentColor}
+#s-L4-Dokumen-SOP .k{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L4-Dokumen-SOP .v{font-size:14px;margin-top:2px}
+#s-L4-Dokumen-SOP .hyp{border:2px dashed #71717a;border-radius:6px;padding:12px;background:#fafafa}
+#s-L4-Dokumen-SOP th,#s-L4-Dokumen-SOP td{text-align:left;padding:10px 10px;border-bottom:1px solid #d4d4d8;font-size:14px;vertical-align:top}
+#s-L4-Dokumen-SOP th{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L5-Copilot a{color:#1d4ed8}
+#s-L5-Copilot a:hover{color:#1e3a8a}
+#s-L5-Copilot .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:13px;font-weight:600;text-decoration:none}
+#s-L5-Copilot .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L5-Copilot .ai{border:2px solid #a1a1aa;border-radius:8px;background:#fff;padding:12px;font-size:13px;line-height:1.5}
+#s-L5-Copilot .me{align-self:flex-end;max-width:80%;background:#e4e4e7;border-radius:8px;padding:10px 12px;font-size:13px}
+#s-L5-Copilot .src{margin-top:8px;padding-top:8px;border-top:1px dashed #a1a1aa;font-size:12px;color:#52525b}
+#s-L5-Copilot .warn{border:2px solid #b45309;border-radius:6px;padding:8px 10px;margin-top:8px;font-size:12px;color:#7c2d12;background:#fff7ed}
+#s-L5-Copilot .q{font-size:13px;font-weight:700;margin-bottom:6px}
+#s-L5-Copilot .opt{display:flex;align-items:center;gap:8px;min-height:36px;font-size:13px}
+#s-L5-Copilot fieldset{border:2px solid #a1a1aa;border-radius:8px;background:#fff;padding:10px 12px;margin:0}
+#s-L6-Review-Supervisor a{color:#1d4ed8}
+#s-L6-Review-Supervisor a:hover{color:#1e3a8a}
+#s-L6-Review-Supervisor .bx{border:2px solid #a1a1aa;border-radius:6px;background:#fff}
+#s-L6-Review-Supervisor .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:14px;font-weight:600;text-decoration:none}
+#s-L6-Review-Supervisor .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L6-Review-Supervisor .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:2px solid currentColor}
+#s-L6-Review-Supervisor .k{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L6-Review-Supervisor .v{font-size:14px;margin-top:2px}
+#s-L6-Review-Supervisor .hyp{border:2px dashed #71717a;border-radius:6px;padding:12px;background:#fafafa}
+#s-L6-Review-Supervisor th,#s-L6-Review-Supervisor td{text-align:left;padding:10px 10px;border-bottom:1px solid #d4d4d8;font-size:14px;vertical-align:top}
+#s-L6-Review-Supervisor th{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L7-Penutupan a{color:#1d4ed8}
+#s-L7-Penutupan a:hover{color:#1e3a8a}
+#s-L7-Penutupan .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:13px;font-weight:600;text-decoration:none}
+#s-L7-Penutupan .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L7-Penutupan .ai{border:2px solid #a1a1aa;border-radius:8px;background:#fff;padding:12px;font-size:13px;line-height:1.5}
+#s-L7-Penutupan .me{align-self:flex-end;max-width:80%;background:#e4e4e7;border-radius:8px;padding:10px 12px;font-size:13px}
+#s-L7-Penutupan .src{margin-top:8px;padding-top:8px;border-top:1px dashed #a1a1aa;font-size:12px;color:#52525b}
+#s-L7-Penutupan .warn{border:2px solid #b45309;border-radius:6px;padding:8px 10px;margin-top:8px;font-size:12px;color:#7c2d12;background:#fff7ed}
+#s-L7-Penutupan .q{font-size:13px;font-weight:700;margin-bottom:6px}
+#s-L7-Penutupan .opt{display:flex;align-items:center;gap:8px;min-height:36px;font-size:13px}
+#s-L7-Penutupan fieldset{border:2px solid #a1a1aa;border-radius:8px;background:#fff;padding:10px 12px;margin:0}
+#s-L8-Mode-Cadangan a{color:#1d4ed8}
+#s-L8-Mode-Cadangan a:hover{color:#1e3a8a}
+#s-L8-Mode-Cadangan .bx{border:2px solid #a1a1aa;border-radius:6px;background:#fff}
+#s-L8-Mode-Cadangan .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid #3f3f46;border-radius:6px;background:#fff;color:#18181b;font-size:14px;font-weight:600;text-decoration:none}
+#s-L8-Mode-Cadangan .btnp{background:#27272a;color:#fff;border-color:#27272a}
+#s-L8-Mode-Cadangan .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:2px solid currentColor}
+#s-L8-Mode-Cadangan .k{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+#s-L8-Mode-Cadangan .v{font-size:14px;margin-top:2px}
+#s-L8-Mode-Cadangan .hyp{border:2px dashed #71717a;border-radius:6px;padding:12px;background:#fafafa}
+#s-L8-Mode-Cadangan th,#s-L8-Mode-Cadangan td{text-align:left;padding:10px 10px;border-bottom:1px solid #d4d4d8;font-size:14px;vertical-align:top}
+#s-L8-Mode-Cadangan th{font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="topbar"><strong>ATM Health Orchestrator · Prototipe akademik v1.1</strong><span>Data dan kode contoh, bukan sistem atau data bank mana pun · Kelompok 4 S1 Bisnis Digital 2023B UNESA</span><nav aria-label="Layar prototipe"><a href="#Main">L1 Dashboard</a><a href="#L2-Detail-Kasus">L2 Detail kasus</a><a href="#L3-Konteks-Tidak-Lengkap">L3 Data belum lengkap</a><a href="#L4-Dokumen-SOP">L4 Dokumen SOP</a><a href="#L5-Copilot">L5 Copilot</a><a href="#L6-Review-Supervisor">L6 Review supervisor</a><a href="#L7-Penutupan">L7 Penutupan</a><a href="#L8-Mode-Cadangan">L8 Mode cadangan</a></nav></div>
+<section id="s-Main" data-screen="Main" class="screen" hidden><div class="frame">
+<div style="width:1280px;height:900px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:2px solid #a1a1aa"><div style="display:flex;align-items:center;gap:16px"><div style="width:36px;height:36px;border:2px dashed #71717a;border-radius:6px"></div><strong style="font-size:18px">ATM Health Orchestrator</strong><span style="color:#52525b;font-size:14px">L1 · Dashboard alert · Supervisor · Wilayah pilot [NAMA WILAYAH]</span></div><span style="display:flex;gap:8px"><span class="tag" style="color:#52525b">DATA CONTOH</span><span class="tag" style="color:#52525b">v1.1</span></span></header>
+<div role="status" class="toast" style="display:none;margin:16px 32px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+
+<main style="padding:20px 32px;display:flex;flex-direction:column;gap:18px">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div class="bx" style="padding:14px"><div style="font-size:13px;color:#52525b">Alert terbuka</div><div style="font-size:26px;font-weight:700">3</div></div>
+<div class="bx" style="padding:14px"><div style="font-size:13px;color:#52525b">Kasus dengan data belum lengkap</div><div style="font-size:26px;font-weight:700;color:#c2410c">1</div></div>
+<div class="bx" style="padding:14px"><div style="font-size:13px;color:#52525b">Draf work order menunggu review</div><div style="font-size:26px;font-weight:700">1</div></div>
+<div class="bx" style="padding:14px"><div style="font-size:13px;color:#52525b">Status Copilot &amp; retrieval SOP</div><div style="font-size:17px;font-weight:700;margin-top:6px">● Aktif</div></div>
+</div>
+<section class="bx" style="padding:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:6px">
+<div><h2 style="margin:0;font-size:18px">Alert dari sistem monitoring</h2><div style="font-size:13px;color:#52525b;margin-top:2px">Prioritas berasal dari sistem monitoring eksisting. Orchestrator tidak menghitung ulang prioritas.</div></div>
+<div style="display:flex;gap:10px;align-items:flex-end">
+<label style="font-size:12px;color:#52525b;display:flex;flex-direction:column;gap:4px">Prioritas<select style="min-height:36px;border:2px solid #a1a1aa;border-radius:6px;font:inherit;font-size:13px"><option>Semua</option><option>P1</option><option>P2</option><option>P3</option></select></label>
+<label style="font-size:12px;color:#52525b;display:flex;flex-direction:column;gap:4px">Status<select style="min-height:36px;border:2px solid #a1a1aa;border-radius:6px;font:inherit;font-size:13px"><option>Semua</option><option>Baru</option><option>Perlu data</option><option>Draf WO</option></select></label>
+<label style="font-size:12px;color:#52525b;display:flex;flex-direction:column;gap:4px">Tipe ATM<select style="min-height:36px;border:2px solid #a1a1aa;border-radius:6px;font:inherit;font-size:13px"><option>Semua</option><option>Tipe A</option><option>Tipe B</option></select></label>
+</div></div>
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th>Prioritas (sumber)</th><th>ID aset</th><th>Tipe ATM</th><th>Lokasi</th><th>Kode gangguan</th><th>Waktu alert</th><th>Status</th><th>Aksi</th></tr></thead>
+<tbody>
+<tr><td><span class="tag" style="color:#b91c1c">▲ P1 TINGGI</span></td><td>ATM-SBY-01**</td><td>Tipe A</td><td>KCP [Lokasi A]</td><td><strong>DSP-21</strong><div style="font-size:12px;color:#52525b">Uang tersangkut di jalur pengeluaran</div></td><td>09.52</td><td>Baru</td><td><a class="btn btnp" href="#L2-Detail-Kasus">Buka kasus</a></td></tr>
+<tr><td><span class="tag" style="color:#c2410c">◆ P2 · DATA BELUM LENGKAP</span></td><td>ATM-SBY-02**</td><td>Tidak dikenali</td><td>Mal [Lokasi B]</td><td><strong>—</strong><div style="font-size:12px;color:#52525b">Kode belum terbaca</div></td><td>09.40</td><td>Perlu data</td><td><a class="btn" href="#L3-Konteks-Tidak-Lengkap">Periksa</a></td></tr>
+<tr><td><span class="tag" style="color:#a16207">● P3 SEDANG</span></td><td>ATM-SBY-00**</td><td>Tipe B</td><td>SPBU [Lokasi C]</td><td><strong>PRN-02</strong><div style="font-size:12px;color:#52525b">Kertas struk hampir habis</div></td><td>08.15</td><td>Draf WO</td><td><a class="btn" href="#L6-Review-Supervisor">Review</a></td></tr>
+</tbody>
+</table>
+</section>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div class="bx" style="padding:14px;font-size:13px;line-height:1.7"><strong>Keterangan.</strong> Label prioritas memakai teks dan simbol, bukan warna saja. ID aset disamarkan; jadwal dan rute rinci hanya tampil untuk peran berwenang.</div>
+<div class="bx" style="padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="font-size:13px;color:#52525b">Simulasi: Copilot atau integrasi tidak tersedia</div><a class="btn" href="#L8-Mode-Cadangan">Buka mode cadangan</a></div>
+</div>
+<p style="margin:0;font-size:12px;color:#52525b">Semua kode, ID, dan lokasi adalah contoh rancangan kelompok, bukan data atau kode resmi bank maupun vendor ATM.</p>
+</main>
+</div>
+</div></section>
+<section id="s-L2-Detail-Kasus" data-screen="L2-Detail-Kasus" class="screen" hidden><div class="frame">
+<div style="width:1280px;height:900px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:2px solid #a1a1aa"><div style="display:flex;align-items:center;gap:16px"><a href="#Main" style="font-size:14px">← Dashboard</a><strong style="font-size:18px">L2 · Detail kasus ATM-SBY-01**</strong></div><span style="display:flex;gap:8px"><span class="tag" style="color:#52525b">DATA CONTOH</span><span class="tag" style="color:#52525b">v1.1</span></span></header>
+<div role="status" class="toast" style="display:none;margin:16px 32px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+
+<main style="padding:20px 32px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px">
+<div style="display:flex;flex-direction:column;gap:18px">
+<section class="bx" style="padding:18px">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span class="tag" style="color:#b91c1c">▲ P1 TINGGI</span><h2 style="margin:0;font-size:18px">Ringkasan alert dari sistem monitoring</h2></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div><div class="k">Sumber alert</div><div class="v">Sistem monitoring ATM eksisting</div></div>
+<div><div class="k">Timestamp</div><div class="v">5 Des 2026, 09.52 WIB</div></div>
+<div><div class="k">Status validasi</div><div class="v">Tervalidasi (format &amp; duplikasi)</div></div>
+<div><div class="k">Kode gangguan</div><div class="v"><strong>DSP-21</strong> · uang tersangkut di jalur pengeluaran</div></div>
+<div><div class="k">Tipe ATM</div><div class="v">Tipe A</div></div>
+<div><div class="k">Prioritas sumber</div><div class="v">P1 (tidak diubah orchestrator)</div></div>
+</div>
+</section>
+<section class="bx" style="padding:18px">
+<h3 style="margin:0 0 10px;font-size:16px">Kelengkapan data kasus</h3>
+<ul style="margin:0;padding-left:0;list-style:none;font-size:14px;line-height:1.9">
+<li>✓ ID aset dan lokasi operasional</li><li>✓ Tipe ATM (dari master aset)</li><li>✓ Kode gangguan dan waktu</li>
+<li style="color:#9a3412">✗ Riwayat servis 30 hari belum tersedia — tidak memblokir, tetapi ditandai pada work order</li></ul>
+</section>
+<section class="bx" style="padding:18px">
+<h3 style="margin:0 0 10px;font-size:16px">Kandidat pemeriksaan awal</h3>
+<div class="hyp"><div style="font-size:12px;font-weight:700;color:#52525b;margin-bottom:6px">HIPOTESIS · BELUM DIVERIFIKASI · BUKAN DIAGNOSIS</div>
+<div style="font-size:14px;line-height:1.6">Berdasarkan kode DSP-21 dan SOP yang berlaku untuk Tipe A, pemeriksaan awal diarahkan ke jalur pengeluaran uang dan roller pick module. Penyebab aktual dipastikan teknisi di lokasi.</div>
+<div style="font-size:12px;color:#52525b;margin-top:8px">Sumber: SOP-DSP-03 v1.0 §3 · disusun Copilot, 09.55 WIB</div></div>
+</section>
+</div>
+<aside style="display:flex;flex-direction:column;gap:18px">
+<section class="bx" style="padding:18px">
+<h3 style="margin:0 0 10px;font-size:16px">Dokumen terkait</h3>
+<ul style="margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.7"><li>SOP-DSP-03 v1.0 · berlaku sejak 1 Nov 2026</li><li>SOP-UMUM-01 v1.0 · berlaku sejak 1 Nov 2026</li></ul>
+<a class="btn" href="#L4-Dokumen-SOP">Lihat dokumen</a>
+</section>
+<section class="bx" style="padding:18px">
+<h3 style="margin:0 0 4px;font-size:16px">Status stok suku cadang</h3>
+<div style="font-size:12px;color:#52525b;margin-bottom:8px">Read-only, hanya jika sistem gudang terhubung</div>
+<div style="font-size:14px;line-height:1.7">Roller pick module: tersedia (gudang Surabaya)<br>Sensor jalur uang: tersedia</div>
+<div style="font-size:13px;color:#52525b;margin-top:8px">Riwayat relevan: 28 Agu, pembersihan jalur dispenser</div>
+</section>
+<section class="bx" style="padding:18px;display:flex;flex-direction:column;gap:10px">
+<h3 style="margin:0;font-size:16px">Tindakan supervisor</h3>
+<a class="btn btnp" href="#L6-Review-Supervisor">Buat draf work order</a>
+<button class="btn" type="button" data-msg="Copilot menyusun ulang kandidat pemeriksaan dari dokumen yang berlaku. Permintaan dicatat di jejak audit.">Minta analisis ulang</button>
+<button class="btn" type="button" data-msg="Alert ditolak tanpa tindakan. Alasan wajib diisi dan tercatat di jejak audit beserta peran dan waktu.">Tolak alert (wajib alasan)</button>
+<p style="margin:0;font-size:12px;color:#52525b">AI hanya menyusun ringkasan dan kandidat pemeriksaan. Keputusan ada pada supervisor.</p>
+</section>
+</aside>
+</main>
+</div>
+</div></section>
+<section id="s-L3-Konteks-Tidak-Lengkap" data-screen="L3-Konteks-Tidak-Lengkap" class="screen" hidden><div class="frame">
+<div style="width:1280px;height:900px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:2px solid #a1a1aa"><div style="display:flex;align-items:center;gap:16px"><a href="#Main" style="font-size:14px">← Dashboard</a><strong style="font-size:18px">L3 · Kasus ATM-SBY-02**</strong></div><span style="display:flex;gap:8px"><span class="tag" style="color:#52525b">DATA CONTOH</span><span class="tag" style="color:#52525b">v1.1</span></span></header>
+<div role="status" class="toast" style="display:none;margin:16px 32px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+
+<main style="padding:20px 32px;display:flex;flex-direction:column;gap:18px">
+<section class="bx" style="padding:22px;border-color:#c2410c;border-width:3px">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><span class="tag" style="color:#c2410c">◆ DATA BELUM LENGKAP</span><h2 style="margin:0;font-size:21px">Konteks kasus belum lengkap — Copilot tidak memberi instruksi spesifik</h2></div>
+<p style="margin:0;font-size:15px;line-height:1.5;max-width:960px">Tipe ATM tidak dikenali di master aset dan kode gangguan belum terbaca. Tanpa keduanya, sistem tidak dapat memilih SOP yang berlaku, sehingga tidak menyusun kandidat pemeriksaan maupun draf work order.</p>
+</section>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+<section class="bx" style="padding:18px"><div class="k">Data kasus</div>
+<ul style="margin:8px 0 0;padding-left:0;list-style:none;font-size:14px;line-height:1.9"><li>✓ ID aset dan lokasi</li><li>✓ Waktu alert dan prioritas sumber (P2)</li><li style="color:#9a3412">✗ Tipe ATM</li><li style="color:#9a3412">✗ Kode gangguan</li></ul></section>
+<section class="bx" style="padding:18px"><div class="k">Yang dilakukan sistem</div>
+<ul style="margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.7"><li>Tidak mencari SOP spesifik</li><li>Tidak membuat draf work order otomatis</li><li>Menandai kasus untuk diputuskan supervisor</li></ul></section>
+<section class="bx" style="padding:18px"><div class="k">Aturan yang berlaku</div>
+<p style="margin:8px 0 0;font-size:14px;line-height:1.6">SOP-VER-01: kasus dengan data wajib yang hilang diselesaikan dengan melengkapi data, verifikasi jarak jauh, atau pemeriksaan manual.</p></section>
+</div>
+<section class="bx" style="padding:18px">
+<h3 style="margin:0 0 12px;font-size:16px">Pilih tindakan</h3>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div style="display:flex;flex-direction:column;gap:8px"><button class="btn btnp" type="button" data-msg="Hasil verifikasi: log menunjukkan kode CRD-05 dan tipe ATM B. Data kasus dilengkapi; sistem kini dapat mencari SOP yang berlaku.">Verifikasi jarak jauh</button><span style="font-size:13px;color:#52525b">Cek log mesin dari pusat monitoring.</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><button class="btn" type="button" data-msg="Formulir master aset terbuka. Perubahan data dicatat di jejak audit beserta peran dan waktu.">Lengkapi data aset</button><span style="font-size:13px;color:#52525b">Isi tipe ATM secara manual dari master aset.</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><button class="btn" type="button" data-msg="Kasus diteruskan ke prosedur eksisting tanpa rekomendasi AI. Keputusan dan alasannya tercatat.">Pemeriksaan manual / eskalasi</button><span style="font-size:13px;color:#52525b">Teruskan dengan prosedur eksisting.</span></div>
+</div>
+<label style="display:block;margin-top:14px;font-size:13px;font-weight:600" for="alasan">Catatan / alasan keputusan</label>
+<textarea id="alasan" style="width:100%;box-sizing:border-box;height:60px;margin-top:6px;border:2px solid #a1a1aa;border-radius:6px;padding:8px;font:inherit" placeholder="Contoh: log menunjukkan sensor offline karena gangguan jaringan lokasi"></textarea>
+</section>
+</main>
+</div>
+</div></section>
+<section id="s-L4-Dokumen-SOP" data-screen="L4-Dokumen-SOP" class="screen" hidden><div class="frame">
+<div style="width:1280px;height:900px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:2px solid #a1a1aa"><div style="display:flex;align-items:center;gap:16px"><a href="#L5-Copilot" style="font-size:14px">← Copilot</a><strong style="font-size:18px">L4 · Dokumen SOP yang berlaku</strong><a href="#L2-Detail-Kasus" style="font-size:14px">Detail kasus</a></div><span style="display:flex;gap:8px"><span class="tag" style="color:#52525b">DATA CONTOH</span><span class="tag" style="color:#52525b">v1.1</span></span></header>
+<div role="status" class="toast" style="display:none;margin:16px 32px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+
+<main style="padding:20px 32px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px">
+<section class="bx" style="padding:18px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:17px">Hasil pencarian dokumen</h2>
+<div style="font-size:13px;color:#52525b">Filter: Tipe ATM <strong>Tipe A</strong> · Kode gangguan <strong>DSP-21</strong></div>
+<div style="border:3px solid #27272a;border-radius:6px;padding:12px"><div style="font-weight:700;font-size:14px">SOP-DSP-03 · Penanganan gangguan dispenser</div><div style="font-size:13px;margin-top:4px">v1.0 · berlaku sejak 1 Nov 2026</div><span class="tag" style="color:#166534;margin-top:6px">BERLAKU · DIPAKAI COPILOT</span></div>
+<div style="border:2px solid #a1a1aa;border-radius:6px;padding:12px"><div style="font-weight:700;font-size:14px">SOP-UMUM-01 · Ketentuan umum penanganan</div><div style="font-size:13px;margin-top:4px">v1.0 · berlaku sejak 1 Nov 2026</div><span class="tag" style="color:#166534;margin-top:6px">BERLAKU</span></div>
+<div style="border:2px dashed #a1a1aa;border-radius:6px;padding:12px;color:#52525b"><div style="font-weight:700;font-size:14px;text-decoration:line-through">SOP-DSP-03 · versi lama</div><div style="font-size:13px;margin-top:4px">v0.9 · dicabut 31 Okt 2026</div><span class="tag" style="color:#52525b;margin-top:6px">DICABUT · TIDAK DIPAKAI COPILOT</span></div>
+<p style="margin:0;font-size:12px;color:#52525b">Dokumen usang atau tidak berizin dikecualikan dari retrieval.</p>
+</section>
+<section class="bx" style="padding:18px">
+<h2 style="margin:0 0 10px;font-size:18px">SOP-DSP-03 · Penanganan gangguan dispenser</h2>
+<table style="width:100%;border-collapse:collapse;margin-bottom:12px"><tbody>
+<tr><th style="width:170px">Versi</th><td>1.0</td></tr>
+<tr><th>Tanggal berlaku</th><td>1 Nov 2026</td></tr>
+<tr><th>Pemilik dokumen</th><td>[Unit operasional ATM]</td></tr>
+<tr><th>Berlaku untuk</th><td>Tipe A, Tipe B · kode DSP-21, DSP-23, DSP-31</td></tr>
+</tbody></table>
+<h3 style="margin:0 0 6px;font-size:15px">§3 Langkah di lokasi</h3>
+<ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.7">
+<li style="background:#f4f4f5">Jalankan SOP-UMUM-01 langkah 2–4 (lapor, mode servis, pengamanan kas). <em style="font-size:12px;color:#52525b">— dirujuk Copilot</em></li>
+<li style="background:#f4f4f5">Buka modul dispenser dan periksa jalur uang. <em style="font-size:12px;color:#52525b">— dirujuk Copilot</em></li>
+<li style="background:#f4f4f5">Periksa keausan roller pick module; ganti bila aus. <em style="font-size:12px;color:#52525b">— dirujuk Copilot</em></li>
+<li style="background:#f4f4f5">Lakukan uji pengeluaran sesuai ketentuan bank. <em style="font-size:12px;color:#52525b">— dirujuk Copilot</em></li>
+<li>Jika kode masih muncul, bersihkan sensor jalur uang dan ulangi uji.</li>
+<li>Jika masih muncul setelah dua kali uji, jalankan SOP-ESK-01.</li>
+<li>Kembalikan ATM ke mode operasi dan catat hasil.</li></ol>
+<div style="display:flex;gap:10px;margin-top:14px"><button class="btn" type="button" data-msg="Laporan diteruskan ke pemilik dokumen. Copilot tetap memakai versi berlaku sampai pemilik dokumen memutuskan.">Laporkan dokumen tidak sesuai</button></div>
+</section>
+</main>
+</div>
+</div></section>
+<section id="s-L5-Copilot" data-screen="L5-Copilot" class="screen" hidden><div class="frame">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="padding:14px 16px;background:#fff;border-bottom:2px solid #a1a1aa">
+<div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:16px">L5 · Copilot Teknisi</strong><span style="display:flex;gap:6px"><span style="font-size:11px;font-weight:700;color:#52525b;border:2px solid #52525b;border-radius:4px;padding:1px 6px">DATA CONTOH</span><span style="font-size:11px;font-weight:700;color:#52525b;border:2px solid #52525b;border-radius:4px;padding:1px 6px">v1.1</span></span></div>
+<div style="font-size:12px;color:#52525b;margin-top:4px">WO-2612-0031 (disetujui) · ATM-SBY-01** · Tipe A</div>
+</header>
+<div role="status" class="toast" style="display:none;margin:10px 16px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+<div style="flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+<div class="ai"><strong>Ringkasan pemeriksaan awal</strong>
+<div style="margin-top:6px;border:2px dashed #71717a;border-radius:6px;padding:6px 8px"><strong>Kandidat penyebab (hipotesis):</strong> keausan roller pick module. Pastikan di lokasi.</div>
+<div style="margin-top:6px"><strong>Suku cadang disiapkan (sesuai WO):</strong> roller pick module × 2, sensor jalur uang × 1</div>
+<div style="margin-top:6px"><strong>Langkah pemeriksaan:</strong></div>
+<ol style="margin:4px 0 0;padding-left:18px"><li>Lapor, aktifkan mode servis, pengamanan kas</li><li>Buka modul dispenser, periksa jalur uang</li><li>Cek keausan roller, ganti bila aus</li><li>Uji pengeluaran sesuai ketentuan bank</li></ol>
+<div class="warn"><strong>Peringatan keselamatan:</strong> matikan daya modul sebelum menyentuh komponen bergerak. Akses kaset/brankas hanya oleh dua petugas berwenang.</div>
+<div class="src">Sumber: SOP-DSP-03 v1.0 (berlaku 1 Nov 2026) §3 langkah 1–4 · SOP-UMUM-01 v1.0 langkah 2–5 · <a href="#L4-Dokumen-SOP">Buka dokumen</a></div>
+</div>
+<div class="me">Kalau roller sudah diganti tapi DSP-21 masih muncul?</div>
+<div class="ai">Bersihkan sensor jalur uang lalu ulangi uji. Jika kode masih muncul setelah dua kali uji, hentikan pekerjaan dan eskalasi.
+<div class="src">Sumber: SOP-DSP-03 v1.0 §3 langkah 5–6 · SOP-ESK-01 v1.0</div>
+</div>
+<div class="me">Ada bunyi klik keras dari motor shutter, apa penyebabnya?</div>
+<div class="ai" style="border-style:dashed"><strong>Informasi tidak cukup.</strong> Tidak ada bagian SOP atau manual berlaku yang membahas gejala ini, jadi saya tidak memberi instruksi spesifik. Hentikan pemeriksaan bagian ini dan eskalasi ke teknisi senior.
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" type="button" style="flex:1" data-msg="Eskalasi terkirim ke supervisor dan teknisi senior beserta catatan. Status WO menjadi Eskalasi (SOP-ESK-01).">Eskalasi</button></div>
+</div>
+</div>
+<div style="padding:12px 16px;background:#fff;border-top:2px solid #a1a1aa;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px"><label for="tanya" style="position:absolute;left:-9999px">Tanya Copilot</label><input id="tanya" placeholder="Tanya Copilot…" style="flex:1;min-height:44px;border:2px solid #a1a1aa;border-radius:6px;padding:0 10px;font:inherit;font-size:13px"><button class="btn" type="button" aria-label="Kirim pertanyaan" data-msg="Pertanyaan terkirim. Copilot hanya menjawab dari dokumen berlaku dan menampilkan sumber, versi, dan bagiannya.">Kirim</button></div>
+<div style="display:flex;gap:8px"><button class="btn" type="button" style="flex:1" data-msg="Rekomendasi ditolak. Alasan wajib diisi dan tercatat sebagai override di jejak audit.">Tolak rekomendasi</button><a class="btn btnp" href="#L7-Penutupan" style="flex:1">Catat hasil</a></div>
+</div>
+</div>
+</div></section>
+<section id="s-L6-Review-Supervisor" data-screen="L6-Review-Supervisor" class="screen" hidden><div class="frame">
+<div style="width:1280px;height:900px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:2px solid #a1a1aa"><div style="display:flex;align-items:center;gap:16px"><a href="#L2-Detail-Kasus" style="font-size:14px">← Detail kasus</a><strong style="font-size:18px">L6 · Review draf WO-2612-0031</strong><span class="tag" style="color:#c2410c">MENUNGGU REVIEW</span></div><span style="display:flex;gap:8px"><span class="tag" style="color:#52525b">DATA CONTOH</span><span class="tag" style="color:#52525b">v1.1</span></span></header>
+<div role="status" class="toast" style="display:none;margin:16px 32px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+
+<main style="padding:20px 32px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px">
+<section class="bx" style="padding:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2 style="margin:0;font-size:17px">Draf work order (disusun sistem, dapat diubah)</h2><button class="btn" type="button" data-msg="Mode ubah: supervisor dapat mengganti prioritas, teknisi, suku cadang, dan target waktu. Setiap perubahan dicatat dengan peran, waktu, dan alasan.">Ubah</button></div>
+<table style="width:100%;border-collapse:collapse"><tbody>
+<tr><th style="width:210px">ID aset / lokasi</th><td>ATM-SBY-01** · KCP [Lokasi A] · Tipe A</td></tr>
+<tr><th>Kode gangguan</th><td>DSP-21 · uang tersangkut di jalur pengeluaran</td></tr>
+<tr><th>Prioritas</th><td><span class="tag" style="color:#b91c1c">▲ P1 TINGGI</span> <span style="font-size:12px;color:#52525b">dari sistem monitoring</span></td></tr>
+<tr><th>Kandidat pemeriksaan</th><td>Jalur pengeluaran dan roller pick module <span style="font-size:12px;color:#52525b">(hipotesis Copilot · SOP-DSP-03 v1.0 §3)</span></td></tr>
+<tr><th>Alasan rekomendasi</th><td>Kode DSP-21 dipetakan ke SOP-DSP-03 untuk Tipe A; tidak ada konflik antardokumen.</td></tr>
+<tr><th>Suku cadang disiapkan</th><td>Roller pick module × 2 · sensor jalur uang × 1<div style="font-size:12px;color:#52525b">Stok (read-only): tersedia di gudang Surabaya</div></td></tr>
+<tr><th>Kelengkapan data</th><td>4 dari 5 · riwayat servis 30 hari belum tersedia</td></tr>
+<tr><th>Teknisi / target</th><td>[Nama teknisi] · target selesai 5 Des, 14.00 WIB</td></tr>
+</tbody></table>
+</section>
+<div style="display:flex;flex-direction:column;gap:18px">
+<section class="bx" style="padding:18px;border-style:dashed">
+<h3 style="margin:0 0 6px;font-size:15px">Urutan kunjungan</h3>
+<div style="font-size:13px;color:#52525b;line-height:1.5">Modul optimasi kunjungan adalah komponen opsional untuk tahap implementasi berikutnya dan tidak aktif di prototipe ini.</div>
+</section>
+<section class="bx" style="padding:18px;display:flex;flex-direction:column;gap:10px">
+<h3 style="margin:0;font-size:16px">Keputusan supervisor</h3>
+<label for="cat" style="font-size:13px;font-weight:600">Alasan (wajib untuk revisi atau tolak)</label>
+<textarea id="cat" style="height:56px;border:2px solid #a1a1aa;border-radius:6px;padding:8px;font:inherit"></textarea>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><a class="btn btnp" href="#L5-Copilot">Setujui</a><button class="btn" type="button" data-msg="Status WO menjadi Perlu revisi. Draf disusun ulang sesuai alasan supervisor.">Minta revisi</button><button class="btn" type="button" data-msg="Status WO menjadi Ditolak. Tidak ada kunjungan; alasan, peran, dan waktu tercatat di jejak audit.">Tolak</button></div>
+<div style="font-size:12px;color:#52525b;line-height:1.6;border-top:1px dashed #a1a1aa;padding-top:8px"><strong>Jejak audit:</strong> 09.52 alert diterima dari sistem monitoring · 09.55 kandidat pemeriksaan disusun Copilot (SOP-DSP-03 v1.0) · 10.03 draf WO dibuat [peran: supervisor] · menunggu keputusan</div>
+</section>
+</div>
+</main>
+</div>
+</div></section>
+<section id="s-L7-Penutupan" data-screen="L7-Penutupan" class="screen" hidden><div class="frame">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="padding:14px 16px;background:#fff;border-bottom:2px solid #a1a1aa">
+<div style="display:flex;justify-content:space-between;align-items:center"><a href="#L5-Copilot" style="font-size:13px">← Copilot</a><span style="display:flex;gap:6px"><span style="font-size:11px;font-weight:700;color:#52525b;border:2px solid #52525b;border-radius:4px;padding:1px 6px">DATA CONTOH</span><span style="font-size:11px;font-weight:700;color:#52525b;border:2px solid #52525b;border-radius:4px;padding:1px 6px">v1.1</span></span></div>
+<strong style="display:block;font-size:16px;margin-top:6px">L7 · Penutupan WO-2612-0031</strong>
+</header>
+<div role="status" class="toast" style="display:none;margin:10px 16px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+<form style="flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="border:2px dashed #71717a;border-radius:8px;padding:10px 12px;background:#fff;font-size:12px;line-height:1.5"><strong>Status data: KANDIDAT LABEL · PROVISIONAL</strong><br>Menunggu verifikasi teknisi berwenang dan persetujuan pemilik data. Status ini terpisah dari penutupan work order dan belum dipakai untuk evaluasi atau pelatihan model.</div>
+<fieldset><legend class="q">Kandidat pemeriksaan Copilot sesuai temuan?</legend>
+<label class="opt"><input type="radio" name="p" checked> Ya</label>
+<label class="opt"><input type="radio" name="p"> Sebagian</label>
+<label class="opt"><input type="radio" name="p"> Tidak</label>
+</fieldset>
+<fieldset><legend class="q">Komponen aktual (jika diketahui)</legend>
+<label class="opt"><input type="checkbox" checked> Pick module (dispenser)</label>
+<label class="opt"><input type="checkbox"> Sensor jalur uang</label>
+<label class="opt"><input type="checkbox"> Belum diketahui</label>
+</fieldset>
+<fieldset><legend class="q">Tindakan &amp; suku cadang terpakai</legend>
+<label class="opt"><input type="checkbox" checked> Ganti roller pick module × 2</label>
+<label class="opt"><input type="checkbox"> Bersihkan sensor jalur uang</label>
+<div style="font-size:12px;color:#52525b">Selesai: 11.40 WIB · ATM kembali tersedia: Ya</div>
+</fieldset>
+<fieldset><legend class="q">Status work order</legend>
+<label class="opt"><input type="radio" name="s" checked> Selesai</label>
+<label class="opt"><input type="radio" name="s"> Eskalasi</label>
+<label class="opt"><input type="radio" name="s"> Jadwal ulang (alasan wajib)</label>
+</fieldset>
+<div style="display:flex;gap:8px"><button class="btn" type="button" style="flex:1" data-msg="Kamera terbuka untuk foto sebelum dan sesudah perbaikan.">+ Foto</button><button class="btn" type="button" style="flex:1" data-msg="Perekaman catatan suara dimulai.">Catatan suara</button></div>
+</form>
+<div style="padding:12px 16px;background:#fff;border-top:2px solid #a1a1aa"><a class="btn btnp" href="#Main" style="width:100%;box-sizing:border-box">Tutup work order</a><div style="font-size:11px;color:#52525b;margin-top:6px;text-align:center">Data dipakai untuk evaluasi sistem, bukan penilaian kinerja individu</div></div>
+</div>
+</div></section>
+<section id="s-L8-Mode-Cadangan" data-screen="L8-Mode-Cadangan" class="screen" hidden><div class="frame">
+<div style="width:1280px;height:900px;box-sizing:border-box;background:#f4f4f5;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:2px solid #a1a1aa"><div style="display:flex;align-items:center;gap:16px"><a href="#Main" style="font-size:14px">← Dashboard</a><strong style="font-size:18px">L8 · Mode cadangan</strong></div><span style="display:flex;gap:8px"><span class="tag" style="color:#52525b">DATA CONTOH</span><span class="tag" style="color:#52525b">v1.1</span></span></header>
+<div style="padding:16px 32px;background:#27272a;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px"><div><strong style="font-size:17px">■ Copilot dan retrieval SOP tidak tersedia sejak 10.42 WIB</strong><div style="font-size:14px;margin-top:4px">Ringkasan, kandidat pemeriksaan, dan draf otomatis dinonaktifkan. Lanjutkan dengan prosedur eksisting.</div></div><a class="btn" href="#Main" style="flex:none">Cek ulang status</a></div>
+<div role="status" class="toast" style="display:none;margin:16px 32px 0;padding:12px 16px;border:2px solid #27272a;border-radius:6px;background:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span><strong>Simulasi:</strong> <span class="tmsg"></span></span><button class="btn" type="button" data-close="1">Tutup</button></div>
+
+<main style="padding:20px 32px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px">
+<section class="bx" style="padding:18px">
+<h2 style="margin:0 0 4px;font-size:17px">Alert dari sistem monitoring (tetap berjalan)</h2>
+<p style="margin:0 0 8px;font-size:13px;color:#52525b">Hanya data dari sistem sumber. Tidak ada kandidat pemeriksaan dari Copilot.</p>
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th>Waktu</th><th>ID aset</th><th>Kode gangguan</th><th>Aksi</th></tr></thead>
+<tbody>
+<tr><td>10.51</td><td>ATM-SBY-01**</td><td>DSP-21 · uang tersangkut</td><td><button class="btn" type="button" data-msg="Formulir work order manual di sistem eksisting terbuka (SOP-MAN-01 langkah 2).">Buat WO manual</button></td></tr>
+<tr><td>10.47</td><td>ATM-SBY-03**</td><td>NET-10 · koneksi host terputus</td><td><button class="btn" type="button" data-msg="Formulir work order manual di sistem eksisting terbuka (SOP-MAN-01 langkah 2).">Buat WO manual</button></td></tr>
+</tbody>
+</table>
+</section>
+<div style="display:flex;flex-direction:column;gap:18px">
+<section class="bx" style="padding:18px">
+<h3 style="margin:0 0 10px;font-size:16px">Langkah prosedur eksisting (SOP-MAN-01)</h3>
+<ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.8"><li>Pilah alert: kerusakan perangkat atau lainnya</li><li>Buat work order manual di sistem eksisting</li><li>Teknisi memakai SOP sesuai kebijakan akses offline</li><li>Catat hasil; disinkronkan saat sistem pulih</li></ol>
+</section>
+<section class="bx" style="padding:18px;display:flex;flex-direction:column;gap:10px">
+<h3 style="margin:0;font-size:16px">Dokumen kritis</h3>
+<button class="btn" type="button" data-msg="Salinan SOP yang disetujui untuk akses offline terbuka, lengkap dengan versi dan tanggal berlaku.">Buka SOP penanganan (salinan disetujui)</button>
+<button class="btn" type="button" data-msg="Daftar kode gangguan (contoh) terbuka.">Daftar kode gangguan (contoh)</button>
+<p style="margin:0;font-size:12px;color:#52525b">Waktu gangguan sistem dicatat di jejak audit.</p>
+</section>
+</div>
+</main>
+</div>
+</div></section>
+<script>
+(function(){
+  var screens=document.querySelectorAll('.screen');
+  function show(){
+    var id=(location.hash||'#Main').slice(1), found=false;
+    screens.forEach(function(s){var on=s.dataset.screen===id;s.hidden=!on;if(on)found=true;});
+    if(!found){screens[0].hidden=false;id='Main';}
+    document.querySelectorAll('.topbar nav a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    document.querySelectorAll('.toast').forEach(function(t){t.style.display='none';});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-msg]');
+    if(b){var t=b.closest('.screen').querySelector('.toast');t.querySelector('.tmsg').textContent=b.dataset.msg;t.style.display='flex';t.scrollIntoView({block:'nearest'});return;}
+    var c=e.target.closest('[data-close]');
+    if(c){c.closest('.toast').style.display='none';}
+  });
+  show();
+})();
+</script>
+</body>
+</html>
